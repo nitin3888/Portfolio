@@ -4,13 +4,18 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import Bubbles from "@/components/ui/Bubble";
 
 import projects from "@/data/projects";
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-24">
-      <div className="mx-auto max-w-7xl px-6">
+    <section
+       id="projects"
+       className="relative overflow-hidden py-24"
+    >
+      <Bubbles/>
+      <div className="relative z-10 mx-auto max-w-7xl px-6">
         <div className="text-center">
           <p className="tracking-[0.3em] uppercase text-blue-400 font-semibold">
             Portfolio
@@ -42,6 +47,7 @@ export default function Projects() {
                   src={project.image}
                   alt={project.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 

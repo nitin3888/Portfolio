@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { FaArrowRight, FaDownload } from "react-icons/fa";
+import { FaDownload } from "react-icons/fa";
 
 import personal from "@/data/personal";
 
@@ -13,12 +13,7 @@ import Button from "./ui/Button";
 
 export default function Hero() {
   return (
-    <section
-      id="home"
-      className="relative overflow-hidden"
-    >
-    
-
+    <section id="home" className="relative overflow-hidden">
       <div className="mx-auto flex min-h-screen max-w-7xl items-center px-6 pt-28 pb-20">
         <div className="grid w-full grid-cols-1 items-center gap-16 lg:grid-cols-2">
 
@@ -51,10 +46,12 @@ export default function Hero() {
               </Button>
 
               <Button
-                href={personal.resume}
+                href="/resume.pdf"
                 variant="secondary"
+                download
               >
-                ⬇ Download Resume
+                <FaDownload className="mr-2 inline-block" />
+                Download Resume
               </Button>
             </div>
 
@@ -85,7 +82,6 @@ export default function Hero() {
               </div>
 
               {/* Floating Tech Badges */}
-
               <div className="absolute -top-5 -left-10 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur-md">
                 Python
               </div>
