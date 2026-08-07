@@ -73,11 +73,12 @@ export default function Hero() {
               {/* Image */}
               <div className="relative h-80 w-80 overflow-hidden rounded-full border-4 border-blue-500 shadow-2xl md:h-96 md:w-96">
                 <Image
-                  src={personal.image}
-                  alt={personal.name}
-                  fill
-                  priority
-                  className="object-cover"
+                   src={personal.image}
+                   alt={personal.name}
+                   fill
+                   priority
+                   sizes="(max-width: 768px) 320px, 384px"
+                   className="object-cover"
                 />
               </div>
 

@@ -1,19 +1,63 @@
 "use client";
 
+import { useState } from "react";
+import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { FaGithub, FaLinkedin, FaLaptopCode } from "react-icons/fa";
-
-import personal from "@/data/personal";
-import social from "@/data/social";
+import { Send } from "lucide-react";
 
 export default function Contact() {
+  const [form, setForm] = useState({
+    from_name: "",
+    from_email: "",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    try {
+      await emailjs.send(
+        "service_n1hspe3",
+        "template_mf1adrn",
+        {
+          from_name: form.from_name,
+          from_email: form.from_email,
+          message: form.message,
+        },
+        "Y0c65oXs6KieK3sqf"
+      );
+
+      alert("✅ Message sent successfully!");
+
+      setForm({
+        from_name: "",
+        from_email: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error(error);
+      alert("❌ Failed to send message. Please try again.");
+    }
+
+    setLoading(false);
+  };
+
   return (
-    <section
-      id="contact"
-      className="bg-[#050816] py-28"
-    >
-      <div className="mx-auto max-w-6xl px-6">
+    <section id="contact" className="bg-[#050816] py-28">
+      <div className="max-w-5xl mx-auto px-6">
 
         {/* Heading */}
         <motion.div
@@ -23,125 +67,95 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <p className="uppercase tracking-[0.3em] text-blue-400 font-semibold">
-            Contact
-          </p>
-
-          <h2 className="mt-4 text-5xl font-bold">
+          <span className="inline-flex items-center gap-2 rounded-full border border-blue-500 px-5 py-2 text-blue-400">
+            <Send size={16} />
             Let's Connect
+          </span>
+
+          <h2 className="mt-8 text-5xl font-bold">
+            Send a Message
           </h2>
 
-          <div className="mx-auto mt-4 h-1 w-24 rounded bg-blue-500" />
-
-          <p className="mt-8 text-lg text-gray-400 max-w-2xl mx-auto">
-            I'm always interested in discussing Artificial Intelligence,
-            Machine Learning, software development, internships, and exciting
-            opportunities.
+          <p className="mt-5 text-gray-400 text-lg">
+            I usually respond within 24 hours.
           </p>
         </motion.div>
 
-        {/* Contact Cards */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
+        {/* Contact Form */}
+        <motion.form
+          onSubmit={handleSubmit}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mt-16 grid gap-6 md:grid-cols-3"
+          className="mt-16 rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 md:p-10"
         >
+          <div className="grid md:grid-cols-2 gap-6">
 
-          {/* Email */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center hover:border-blue-500 transition-all">
+            {/* Name */}
+            <div>
+              <label className="block text-sm font-semibold uppercase text-gray-400 mb-3">
+                Full Name
+              </label>
 
-            <Mail
-              size={36}
-              className="mx-auto text-blue-400"
-            />
+              <input
+                type="text"
+                name="from_name"
+                value={form.from_name}
+                onChange={handleChange}
+                placeholder="John Doe"
+                required
+                className="w-full rounded-xl bg-[#111827] border border-white/10 px-5 py-4 outline-none focus:border-blue-500"
+              />
+            </div>
 
-            <h3 className="mt-5 text-xl font-semibold">
-              Email
-            </h3>
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-semibold uppercase text-gray-400 mb-3">
+                Email Address
+              </label>
 
-            <p className="mt-3 text-gray-400 break-all">
-              {personal.email}
-            </p>
-
-          </div>
-
-          {/* Phone */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center hover:border-blue-500 transition-all">
-
-            <Phone
-              size={36}
-              className="mx-auto text-blue-400"
-            />
-
-            <h3 className="mt-5 text-xl font-semibold">
-              Phone
-            </h3>
-
-            <p className="mt-3 text-gray-400">
-              {personal.phone}
-            </p>
-
-          </div>
-
-          {/* Location */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 backdrop-blur-xl p-8 text-center hover:border-blue-500 transition-all">
-
-            <MapPin
-              size={36}
-              className="mx-auto text-blue-400"
-            />
-
-            <h3 className="mt-5 text-xl font-semibold">
-              Location
-            </h3>
-
-            <p className="mt-3 text-gray-400">
-              {personal.location}
-            </p>
+              <input
+                type="email"
+                name="from_email"
+                value={form.from_email}
+                onChange={handleChange}
+                placeholder="john@example.com"
+                required
+                className="w-full rounded-xl bg-[#111827] border border-white/10 px-5 py-4 outline-none focus:border-blue-500"
+              />
+            </div>
 
           </div>
 
-        </motion.div>
+          {/* Message */}
+          <div className="mt-8">
+            <label className="block text-sm font-semibold uppercase text-gray-400 mb-3">
+              Message
+            </label>
 
-        {/* Social Links */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3 }}
-          className="mt-16 flex justify-center gap-8"
-        >
+            <textarea
+              rows={6}
+              name="message"
+              value={form.message}
+              onChange={handleChange}
+              placeholder="How can I help you?"
+              required
+              className="w-full rounded-xl bg-[#111827] border border-white/10 px-5 py-4 outline-none resize-none focus:border-blue-500"
+            />
+          </div>
 
-          <a
-            href={social.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-white/5 p-5 hover:bg-blue-600 transition"
+          {/* Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-500 to-blue-700 py-4 text-lg font-semibold transition hover:scale-[1.02] disabled:opacity-60"
           >
-            <FaGithub size={28} />
-          </a>
+            <Send size={20} />
 
-          <a
-            href={social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-white/5 p-5 hover:bg-blue-600 transition"
-          >
-            <FaLinkedin size={28} />
-          </a>
-
-          <a
-            href={social.leetcode}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-white/5 p-5 hover:bg-blue-600 transition"
-          >
-            <FaLaptopCode size={28} />
-          </a>
-
-        </motion.div>
+            {loading ? "Sending..." : "Send Message"}
+          </button>
+        </motion.form>
 
       </div>
     </section>
